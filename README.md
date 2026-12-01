@@ -1,10 +1,36 @@
 # Hồi quy tuyến tính dự đoán giá nhà đất
 
-Đồ án cơ sở ngành của sinh viên ngành CNTT, thực hiện theo đề tài **Hồi quy tuyến tính dự đoán giá nhà đất** do giảng viên Nguyễn Nhứt Lam hướng dẫn.
+## 1. Thông tin đồ án
 
-> **Tình trạng:** Chốt dùng bộ House Price Prediction Dataset Vietnam - 2024 trên Kaggle, với phạm vi là các tin đăng có trong bộ dữ liệu (không giới hạn Trà Vinh). Đây là dữ liệu giá rao, tập trung nhiều ở Hà Nội và TP. Hồ Chí Minh, không đại diện mặc định cho toàn thị trường Việt Nam và không phải giá giao dịch.
+| Thông tin | Nội dung |
+|---|---|
+| Tên đề tài | Hồi quy tuyến tính dự đoán giá nhà đất |
+| Môn học | Thực tập đồ án cơ sở ngành |
+| Sinh viên thực hiện | Nguyễn Đoàn Sang |
+| Mã số sinh viên | 170124084 |
+| Lớp | DX24TT8016 |
+| Chuyên ngành | Công nghệ thông tin |
+| Giảng viên hướng dẫn | Nguyễn Nhứt Lam |
+| Email sinh viên | [170124084@rdi.edu.vn](mailto:170124084@rdi.edu.vn) |
+| Email liên hệ | [lamnn@tvu.edu.vn](mailto:lamnn@tvu.edu.vn) |
+| Số điện thoại | [0982118615](tel:+84982118615) |
+| Repository | [Mã nguồn đồ án trên GitHub](https://github.com/sangnguyen-rdi/csn-DX24TT8016-nguyendoansang-numpy-python-c) |
+| Trạng thái | Đã hoàn thành thực nghiệm và bản demo |
 
-## Mục tiêu
+## 2. Giới thiệu
+
+Đồ án xây dựng mô hình hồi quy tuyến tính dự đoán giá nhà đất bằng thuật toán Gradient Descent tự cài đặt với NumPy, sau đó đối chiếu với `LinearRegression` của scikit-learn. Dự án bao gồm khảo sát dữ liệu, tiền xử lý, huấn luyện, đánh giá mô hình và demo nhập thông tin bất động sản trên Google Colab.
+
+## 3. Chức năng
+
+- Khảo sát phân bố dữ liệu, giá trị thiếu và các giá trị cực đoan.
+- Tiền xử lý biến số và biến phân loại; thử nghiệm 5 giá trị learning rate.
+- Đánh giá bằng MAE, RMSE, R² và so sánh hai mô hình trên tập test.
+- Demo nhập thông tin bất động sản và xem giá dự đoán.
+
+> **Phạm vi dữ liệu:** Dự án dùng bộ House Price Prediction Dataset Vietnam - 2024 trên Kaggle. Đây là dữ liệu giá tin đăng, tập trung nhiều ở Hà Nội và TP. Hồ Chí Minh; không phải giá giao dịch và không đại diện mặc định cho toàn thị trường Việt Nam hay riêng Trà Vinh.
+
+## 4. Mục tiêu
 
 - Dự đoán giá nhà từ các đặc trưng như diện tích, số phòng và vị trí.
 - Tự cài đặt hồi quy tuyến tính bằng Gradient Descent với NumPy.
@@ -15,7 +41,7 @@
 
 Các hướng mở rộng như hồi quy đa thức, Ridge/Lasso, dữ liệu nhà đất Trà Vinh hoặc lõi C gọi qua `ctypes` chỉ thực hiện sau khi hoàn thành các mục tiêu chính.
 
-## Cấu trúc repository
+## 5. Cấu trúc repository
 
 ```text
 .
@@ -41,7 +67,7 @@ Các hướng mở rộng như hồi quy đa thức, Ridge/Lasso, dữ liệu nh
 
 Notebook trong `scr/notebooks/` là pipeline thực nghiệm chính; `setup/` có hướng dẫn môi trường và dữ liệu, còn biểu đồ/bảng kết quả nằm trong `scr/outputs/`. `scr/src/` chưa tách thành package Python độc lập; báo cáo và slide vẫn cần hoàn thiện trong `thesis/`. Các phần mềm và Docker là tùy chọn. Không commit CSV thô; notebook tải dữ liệu từ nguồn Kaggle.
 
-## Môi trường và cách chạy
+## 6. Môi trường và cách chạy
 
 Notebook hiện có: [`linear_regression.ipynb`](./scr/notebooks/linear_regression.ipynb).
 
@@ -55,7 +81,7 @@ Notebook trong repository có output của lần chạy Colab ngày 17/11/2026. 
 
 Demo widget ở cell cuối cần các cell huấn luyện chạy trước. Notebook bật custom widget manager trên Google Colab; trong VS Code/Jupyter local, cần kernel có hỗ trợ ipywidgets. Thư viện đã được liệt kê trong [`setup/requirements.txt`](./setup/requirements.txt); phiên bản runtime Colab dùng cho kết quả hiện tại chưa được ghi lại, nên hướng dẫn này chưa đảm bảo tái lập chính xác phiên bản môi trường.
 
-## Dữ liệu và kết quả
+## 7. Dữ liệu và kết quả
 
 **Bộ dữ liệu được chọn:** [House Price Prediction Dataset Vietnam - 2024 trên Kaggle](https://www.kaggle.com/datasets/nguyentiennhan/vietnam-housing-dataset-2024). Phạm vi đồ án được xác định theo các tin đăng có trong bộ dữ liệu, không giới hạn Trà Vinh. Theo mô tả Kaggle, dữ liệu thu thập từ tin đăng batdongsan.vn, giấy phép được khai báo là CC0-1.0 và giá tính bằng tỷ VND. Kiểm tra CSV cho thấy 30.229 dòng, 12 cột; `Price`, `Area` và `Address` không thiếu nhưng nhiều đặc trưng khác bị thiếu. Chỉ có 5 dòng địa chỉ khớp Trà Vinh; dữ liệu tập trung chủ yếu ở TP. Hồ Chí Minh và Hà Nội.
 
@@ -95,16 +121,9 @@ Biểu đồ giá thực tế/dự đoán cho thấy sai số còn phân tán r�
 - [Kết quả validation theo learning rate (CSV)](./scr/outputs/validation_learning_rates.csv)
 - [So sánh metric test (CSV)](./scr/outputs/test_model_metrics.csv)
 
-## Tiến độ và lịch sử cập nhật
+## 8. Tiến độ và lịch sử cập nhật
 
 - Báo cáo tiến độ: [`progress-report/`](./progress-report/).
 - Cập nhật README và báo cáo tiến độ tối thiểu hàng tuần.
 - Commit thường xuyên theo phần việc thực tế, ít nhất một lần mỗi tuần; báo cáo tiến độ mà không có lịch sử commit cập nhật dự án có thể không được tính là hoàn thành.
 
-## Tác giả và liên hệ
-
-- Họ tên tác giả/nhóm: **[Cần bổ sung]**
-- Email: **[Cần bổ sung]**
-- Điện thoại: **[Cần bổ sung]**
-
-> Thay các mục `[Cần bổ sung]` bằng thông tin liên hệ thật trước khi nộp/công khai repository. Không đưa thông tin giả.
